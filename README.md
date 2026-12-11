@@ -1,6 +1,6 @@
 # ✦ Nebula Launcher
 
-Launcher Android nativo, desenvolvido em Kotlin, com uma interface escura inspirada em Liquid Glass, papel de parede desfocado, biblioteca pesquisável de apps, filtros, dock e animações de movimento nativas. Os ícones reais instalados no dispositivo são mantidos — inclusive WhatsApp, Instagram, TikTok e YouTube.
+Launcher Android nativo, desenvolvido em Kotlin, com uma interface escura inspirada em Liquid Glass, papel de parede desfocado, biblioteca pesquisável de apps, filtros, dock, animações e uma tela de configurações acessível pelo ícone “Nebula Launcher” no menu de aplicativos. A tela inicial do launcher é uma atividade separada. Os ícones reais instalados no dispositivo são mantidos — inclusive WhatsApp, Instagram, TikTok e YouTube.
 
 > **Sobre Liquid Glass:** um launcher Android pode aplicar uma interface translúcida à própria tela inicial, mas não pode modificar por conta própria a aparência interna de outros apps nem ativar os efeitos Liquid Glass exclusivos do iOS. Isso exigiria mudanças feitas pelos próprios apps; não há um ajuste seguro do launcher que reestilize outros aplicativos. O Nebula dá um visual de vidro à home e à biblioteca, sem modificar ou interceptar apps.
 

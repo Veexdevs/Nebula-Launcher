@@ -25,7 +25,10 @@ class MainActivity : Activity() {
     private val bg = Color.rgb(8, 13, 24)
     private val white = Color.rgb(245, 244, 255)
     private val muted = Color.rgb(154, 158, 181)
-    private val purple = Color.rgb(187, 164, 255)
+    private val purple: Int get() = when (getSharedPreferences("nebula_settings", MODE_PRIVATE).getString("theme", "Nebula")) {
+        "Oceano" -> Color.rgb(117, 203, 255)
+        else -> Color.rgb(194, 165, 255)
+    }
     private val apps = mutableListOf<AppEntry>()
     private lateinit var root: FrameLayout
     private lateinit var drawer: LinearLayout
@@ -100,15 +103,18 @@ class MainActivity : Activity() {
         appHeader.addView(text("SEUS APLICATIVOS", 11f, white, true),LinearLayout.LayoutParams(0,-2,1f))
         appHeader.addView(TextView(this).apply { text="VER TODOS  ↗"; textSize=10f; setTextColor(purple); setOnClickListener { showDrawer() } })
         page.addView(appHeader)
+        val settings = getSharedPreferences("nebula_settings", MODE_PRIVATE)
         val favorites = apps.filter { isFavorite(it.label, it.packageName) }.take(8)
-        val favGrid = GridLayout(this).apply { columnCount=4 }
+        val columns = settings.getInt("grid_columns", 4).coerceIn(3, 5)
+        val favGrid = GridLayout(this).apply { columnCount=columns }
         favorites.forEach { favGrid.addView(appCell(it, true), GridLayout.LayoutParams().apply { width=0; height=dp(84); columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f); setMargins(dp(2),dp(3),dp(2),dp(3)) }) }
         if (favorites.isEmpty()) favGrid.addView(text("Instale apps para começar",12f,muted,false))
         page.addView(favGrid)
 
         val spacer=View(this); page.addView(spacer,LinearLayout.LayoutParams(1,0,1f))
         val dock=LinearLayout(this).apply { gravity=Gravity.CENTER; orientation=LinearLayout.HORIZONTAL; background=glass(28,.14f); setPadding(dp(8),dp(8),dp(8),dp(8)) }
-        val dockApps=(favorites.take(4).ifEmpty { apps.take(4) })
+        val dockCount = settings.getInt("dock_count", 4).coerceIn(4, 8)
+        val dockApps=(favorites.take(dockCount).ifEmpty { apps.take(dockCount) })
         dockApps.forEach { a -> dock.addView(appCell(a,false),LinearLayout.LayoutParams(0,dp(60),1f).apply { setMargins(dp(4),0,dp(4),0) }) }
         dock.setOnClickListener { showDrawer() }
         page.addView(dock)
@@ -168,9 +174,13 @@ class MainActivity : Activity() {
         if(label) cell.addView(TextView(this).apply { text=app.label; textSize=10f; setTextColor(white); gravity=Gravity.CENTER; maxLines=1; ellipsize=android.text.TextUtils.TruncateAt.END; setPadding(0,dp(6),0,0) })
         cell.setOnClickListener { launchApp(app) }
         cell.setOnTouchListener { view, event ->
-            when (event.action) {
-                android.view.MotionEvent.ACTION_DOWN -> view.animate().scaleX(.94f).scaleY(.94f).setDuration(110).start()
-                android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> view.animate().scaleX(1f).scaleY(1f).setDuration(170).start()
+            val motionOn = getSharedPreferences("nebula_settings", MODE_PRIVATE).getBoolean("motion", true)
+            val animationsOn = getSharedPreferences("nebula_settings", MODE_PRIVATE).getBoolean("animations", true)
+            if (motionOn && animationsOn) {
+                when (event.action) {
+                    android.view.MotionEvent.ACTION_DOWN -> view.animate().scaleX(.94f).scaleY(.94f).setDuration(110).start()
+                    android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> view.animate().scaleX(1f).scaleY(1f).setDuration(170).start()
+                }
             }
             false
         }
