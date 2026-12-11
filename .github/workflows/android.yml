@@ -47,8 +47,8 @@ jobs:
           gradle --no-daemon assembleDebug --stacktrace --info > build.log 2>&1
           result=$?
           if [ "$result" -ne 0 ]; then
-            sed -n '/> Task :app:compileDebugKotlin/,/FAILURE:/p' build.log | grep -vE '^\s*at |^\s*\.\.\. ' | tail -n 45 | tee -a "$GITHUB_STEP_SUMMARY" || true
-            details=$(sed -n '/> Task :app:compileDebugKotlin/,/FAILURE:/p' build.log | grep -vE '^\s*at |^\s*\.\.\. ' | tail -n 35 | tr '\n' ' ' | cut -c1-4000)
+            grep -E '^(e:|w:|.*MainActivity\.kt:[0-9]+:|.*\.kt:[0-9]+:|.*error:|Caused by:)' build.log | tail -n 30 | tee -a "$GITHUB_STEP_SUMMARY" || true
+            details=$(grep -E '^(e:|w:|.*MainActivity\.kt:[0-9]+:|.*\.kt:[0-9]+:|.*error:|Caused by:)' build.log | tail -n 25 | tr '\n' ' ' | cut -c1-4000)
             echo "::error title=Gradle build failed::$details"
             exit "$result"
           fi
