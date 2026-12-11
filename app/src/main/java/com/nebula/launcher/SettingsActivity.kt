@@ -94,9 +94,9 @@ class SettingsActivity : Activity() {
         row(content, "ϟ", "Limpeza Rápida", "Limpe cache e dados do launcher.") { cleanLauncherCache() }
         row(content, "▣", "Modo Janelas", "Abra apps em janelas flutuantes.") { showInfo("Modo Janelas", "Janelas flutuantes dependem do suporte do fabricante e da versão do Android. Se disponível, ative esse modo nas opções de desenvolvedor do seu dispositivo.") }
         switchRow(content, "☾", "Modo Noturno", "Ative o modo escuro automático.", "night")
-        row(content, "ⓘ", "Sobre o Nebula Launcher", "Versão 1.0.0 • Desenvolvido com paixão.") {
+        row(content, "ⓘ", "Sobre o Nebula Launcher", "Versão 1.0.1 • Desenvolvido com paixão.") {
             AlertDialog.Builder(this).setTitle("Nebula Launcher")
-                .setMessage("Versão 1.0.0\n\nUm launcher independente para Android com tela inicial Liquid Glass, busca de apps e atalhos.\n\nO launcher personaliza a própria tela inicial; ele não modifica a interface interna de apps de terceiros.")
+                .setMessage("Versão 1.0.1\n\nUm launcher independente para Android com tela inicial Liquid Glass, busca de apps e atalhos.\n\nO launcher personaliza a própria tela inicial; ele não modifica a interface interna de apps de terceiros.")
                 .setPositiveButton("Fechar", null).show()
         }
 
