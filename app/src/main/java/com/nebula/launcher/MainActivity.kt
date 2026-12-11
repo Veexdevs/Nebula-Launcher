@@ -131,7 +131,7 @@ class MainActivity : Activity() {
         heading.addView(text("${apps.size} APPS",10f,muted,true)); panel.addView(heading)
         panel.addView(text("Seu universo, em um só lugar.",12f,muted,false).apply { setPadding(0,dp(4),0,dp(18)) })
         search=EditText(this).apply {
-            hint="⌕  Buscar aplicativos"; setHintTextColor(muted); setTextColor(white); textSize=14f; singleLine=true
+            hint="⌕  Buscar aplicativos"; setHintTextColor(muted); setTextColor(white); textSize=14f; setSingleLine(true)
             imeOptions=EditorInfo.IME_ACTION_SEARCH; setPadding(dp(16),0,dp(14),0); background=glass(18,.11f)
         }
         panel.addView(search,LinearLayout.LayoutParams(-1,dp(52)))
