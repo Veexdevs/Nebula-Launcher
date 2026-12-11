@@ -41,7 +41,18 @@ jobs:
       - name: Install Android SDK platform
         run: yes | sdkmanager --licenses >/dev/null 2>&1 || true; sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - name: Build debug APK
-        run: gradle --no-daemon assembleDebug
+        shell: bash
+        run: |
+          set +e
+          gradle --no-daemon assembleDebug --stacktrace --info > build.log 2>&1
+          result=$?
+          if [ "$result" -ne 0 ]; then
+            tail -n 80 build.log | tee -a "$GITHUB_STEP_SUMMARY"
+            details=$(tail -n 50 build.log | tr '\n' ' ' | sed 's/%25/%25/g; s/%0A/%0A/g; s/%0D/%0D/g')
+            echo "::error title=Gradle build failed::$details"
+            exit "$result"
+          fi
+          cat build.log
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
