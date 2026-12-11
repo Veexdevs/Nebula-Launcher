@@ -47,9 +47,9 @@ jobs:
           gradle --no-daemon assembleDebug --stacktrace --info > build.log 2>&1
           result=$?
           if [ "$result" -ne 0 ]; then
-            grep -E '^(e: |.*error:|FAILURE:|\* What went wrong:|.*Could not|.*No matching|.*failed|.*cannot|.*Unresolved reference)' build.log | tail -n 30 | tee -a "$GITHUB_STEP_SUMMARY" || true
+            grep -E 'MainActivity|^e:|error:|FAILURE:|\* What went wrong:|Could not|No matching|failed|cannot|Unresolved reference|type mismatch|overload resolution|must be|not enough|expecting|ambiguity|conflicting' build.log | grep -v 'Execution failed for task' | tail -n 30 | tee -a "$GITHUB_STEP_SUMMARY" || true
             tail -n 20 build.log | grep -v '^\s*at ' | tail -n 10 | tee -a "$GITHUB_STEP_SUMMARY"
-            details=$(grep -E '^(e: |.*error:|FAILURE:|\* What went wrong:|.*Could not|.*No matching|.*failed|.*cannot|.*Unresolved reference)' build.log | tail -n 30 | tr '\n' ' ' | cut -c1-4000)
+            details=$(grep -E 'MainActivity|^e:|error:|FAILURE:|\* What went wrong:|Could not|No matching|failed|cannot|Unresolved reference|type mismatch|overload resolution|must be|not enough|expecting|ambiguity|conflicting' build.log | grep -v 'Execution failed for task' | tail -n 30 | tr '\n' ' ' | cut -c1-4000)
             echo "::error title=Gradle build failed::$details"
             exit "$result"
           fi
